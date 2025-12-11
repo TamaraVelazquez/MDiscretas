@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Ejercicios de practica</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            width: 100%;
+            background-color: blue;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 2.3em;
+            }
+
+            header a {
+                position: absolute;
+                left: 20px;
+                top: 25%;
+                color: white;
+                text-decoration: none;
+                font-size: 2em;
+            }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            width: 50%;
+            margin: 50px auto;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+
+            main div {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+        label {
+            font-size: 1.1em;
+        }
+
+        span {
+            font-size: 1.1em;
+        }
+
+        main div:first-child {
+            flex-direction: row;
+            justify-content: space-around;
+            padding: 5px 0;
+            border-bottom: 2px solid lightgray;
+            margin-bottom: 30px;
+        }
+
+            main div:first-child span {
+                font-size: 1.3em;
+            }
+
+        main div label {
+            text-align: center;
+            margin: 5px 0;
+            font-size: 1.3em;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid lightgray;
+            border-radius: 5px;
+            font-size: 1.3em;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        main div:last-child {
+            flex-direction: row;
+            justify-content: space-between;
+            padding-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            color: white;
+            width: 49%;
+        }
+
+            button:first-child {
+                background-color: forestgreen;
+            }
+
+            button:last-child {
+                background-color: gray;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html"><</a>
+        <h1>Ejercicios de práctica</h1>
+    </header>
+    <main>
+        <div>
+            <label>Aciertos: </label><span id="aciertos">0</span>
+            <label>Errores: </label><span id="errores">0</span>
+        </div>
+
+        <div>
+
+            <label>Convierte el número</label>
+            <label id="numconversion"></label><label id="numtipo"></label>
+            <label>a decimal.</label>
+
+            <div>
+                <input id="numdecimal" type="number"/>
+            </div>
+
+        </div>
+
+        <div>
+            <button id="btnrevisar">Revisar</button>
+            <button id="btnsiguiente">Siguiente</button>
+        </div>
+    </main>
+
+    <script>
+        const aciertos = document.getElementById("aciertos");
+        const errores = document.getElementById("errores");
+        const conversion = document.getElementById("numconversion");
+        const tipo = document.getElementById("numtipo");
+        const decimal = document.getElementById("numdecimal");
+        const btnrevisar = document.getElementById("btnrevisar");
+        const btnsiguiente = document.getElementById("btnsiguiente");
+        let problema = null;
+        let aciertos2 = 0;
+        let errores2 = 0;
+
+        async function problemaconversion() {
+            btnrevisar.disabled = true;
+            btnsiguiente.disabled = true;
+            decimal.disabled = true;
+
+            const response = await fetch("api/home/aleatorio");
+
+            problema = await response.json();
+
+            conversion.textContent = problema.numeroConvertir;
+            tipo.textContent = ` (${problema.tipoConversion})`;
+            decimal.value = '';
+
+            decimal.disabled = false;
+            btnrevisar.disabled = false;
+
+            return true;
+        }
+
+        async function resultado(correcto) {
+            const response = await fetch("api/home/revisar", {
+                method: "POST",
+                body: JSON.stringify(dto),
+                headers: { "Content-Type": "application/json" }
+            });
+        }
+
+        btnrevisar.addEventListener("click", function () {
+            const respuestaUsuario = parseInt(decimal.value, 10);
+            const correcto = (respuestaUsuario == problema.numeroDecimal);
+
+            if (correcto) {
+                aciertos2++;
+            } else {
+                errores2++;
+            }
+
+            aciertos.textContent = aciertos2;
+            errores.textContent = errores2;
+
+            resultado(correcto);
+
+            btnrevisar.disabled = true;
+            btnsiguiente.disabled = false;
+            decimal.disabled = true;
+        });
+
+        btnsiguiente.addEventListener("click", function () {
+            problemaconversion();
+        });
+
+        problemaconversion();
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Calculadora</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+            body::-webkit-scrollbar {
+                display: none;
+            }
+
+        header {
+            width: 100%;
+            background-color: blue;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.3em; 
+        }
+
+        header a {
+            position: absolute;
+            left: 20px;
+            top: 25%;
+            color: white;
+            text-decoration: none;
+            font-size: 2em;
+        }
+
+        main {
+            width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+            main div:first-child {
+                margin-bottom: 20px;
+                padding: 10px;
+                border: 1px solid lightgray;
+            }
+
+        label {
+            font-weight: bold;
+            display: block;
+        }
+
+        input {
+            padding: 8px;
+            border: 1px solid lightgray;
+            font-size: 1em;
+            width: 95%;
+            box-sizing: border-box;
+        }
+
+        button {
+            width:4%;
+            height:35px;
+            background-color:limegreen;
+            color: white;
+            border:none;
+            font-size:1em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid lightgray;
+            padding: 8px;
+            text-align: left;
+            background-color: white;
+            font-weight: normal;
+        }
+
+            td:first-child {
+                text-align: center;
+                width: 10%;
+            }
+            
+            td:last-child {
+                text-align: center;
+                width: 70%;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html"><</a>
+        <h1>Calculadora</h1>
+    </header>
+    <main>
+        <div>
+            <label>
+                Número en decimal:
+            </label>
+            <input id="numdecimal" type="number"/>
+            <button id="btnconvertir">✔</button>
+        </div>
+        <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Base</th>
+                        <th>Nombre</th>
+                        <th>Número</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2</td>
+                        <td>Binario</td>
+                        <td id="base2"> </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Ternario</td>
+                        <td id="base3"> </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Cuaternario</td>
+                        <td id="base4"> </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Quinario</td>
+                        <td id="base5"> </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Senario</td>
+                        <td id="base6"> </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Septenario</td>
+                        <td id="base7"> </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Octal</td>
+                        <td id="base8"> </td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Nonario</td>
+                        <td id="base9"> </td>
+                    </tr>
+                    <!--<tr>
+                        <td>10</td>
+                        <td>Decimal</td>
+                        <td> </td>
+                    </tr>-->
+                    <tr>
+                        <td>11</td>
+                        <td>Undecimal</td>
+                        <td id="base11"> </td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Duodecimal</td>
+                        <td id="base12"> </td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Tridecimal</td>
+                        <td id="base13"> </td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>Tetradecimal</td>
+                        <td id="base14"> </td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Pentadecimal</td>
+                        <td id="base15"> </td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>Hexadecimal</td>
+                        <td id="base16"> </td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td>Heptadecimal</td>
+                        <td id="base17"> </td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>Octodecimal</td>
+                        <td id="base18"> </td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td>Eneadecimal</td>
+                        <td id="base19"> </td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>Vigesimal</td>
+                        <td id="base20"> </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const btn = document.getElementById('btnconvertir');
+
+        function conversiones() {
+            const decimal = parseInt(document.getElementById('numdecimal').value, 10);
+            for (let nbase = 2; nbase <= 20; nbase++) {
+                const resultado = document.getElementById(`base${nbase}`)
+                if (resultado) {
+                    resultado.textContent = decimal.toString(nbase).toUpperCase();
+                }
+            }
+        }
+
+        if (btn) {
+            btn.addEventListener('click', conversiones);
+        }
+
+    </script>
+</body>
+</html>

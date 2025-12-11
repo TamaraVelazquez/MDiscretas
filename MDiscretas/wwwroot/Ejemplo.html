@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistemas de numeración y conversiones</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+
+            body::-webkit-scrollbar {
+                display: none;
+            }
+
+        header {
+            background-color: blue;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 2.3em;
+            }
+
+            header a {
+                position: absolute;
+                left: 20px;
+                top: 25%;
+                color: white;
+                text-decoration: none;
+                font-size: 2em;
+            }
+
+        main {
+            width: 1200px;
+            margin: 0 auto;
+        }
+
+        h3 {
+            color: gray;
+            margin-top: 20px;
+        }
+
+        ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+        }
+
+            table thead tr {
+                background-color: cornflowerblue;
+                color: white;
+            }
+
+            table th, table td {
+                border: 1px solid lightgray;
+                padding: 12px;
+                text-align: left;
+            }
+
+        .nota td:first-child {
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html"><</a>
+        <h1>Conceptos fundamentales de bases numéricas</h1>
+    </header>
+
+    <main>
+        <section>
+            <h3>Bases Numéricas</h3>
+
+            <p>Un sistema de numeración es un conjunto de símbolos y reglas utilizados para representar cantidades. La característica principal de los sistemas que estudiaremos es que son posicionales.</p>
+
+            <h3>El concepto de base</h3>
+            <p>La base (o radix) de un sistema de numeración es el número de símbolos únicos que utiliza.</p>
+            <ul>
+                <li>Ejemplo: en el sistema binario (base 2), sólo se utilizan dos símbolos: 0 y 1.</li>
+                <li>Ejemplo: en el sistema decimal, la base es 10 porque utiliza diez dígitos (del 0 al 9).</li>
+            </ul>
+
+            <h3>Sistemas clave en la computación</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Base</th>
+                        <th>Nombre</th>
+                        <th>Símbolos utilizados</th>
+                        <th>Razón/Nota de Uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2</td>
+                        <td>Binario</td>
+                        <td>0, 1</td>
+                        <td>Es el lenguaje fundamental de las computadoras (encendido/apagado).</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Decimal</td>
+                        <td>0-9</td>
+                        <td>El sistema que usamos a diario.</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>Hexadecimal</td>
+                        <td>0-9, A-F</td>
+                        <td>Permite representar el binario de forma compacta (4 bits = 1 dígito Hex).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Bases numéricas adicionales (del 2 al 20)</h3>
+            <p>Una lista de otras bases comunes o relevantes:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Base</th>
+                        <th>Nombre</th>
+                        <th>Símbolos utilizados</th>
+                        <th>Razón/Nota de uso</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2</td>
+                        <td>Binario</td>
+                        <td>0, 1</td>
+                        <td>Fundamental en la computación.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Ternario</td>
+                        <td>0, 1, 2</td>
+                        <td>Utilizado en lógica e informática ternaria.</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Cuaternario</td>
+                        <td>0, 1, 2, 3</td>
+                        <td>Cada dígito corresponde a dos bits.</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Quinario</td>
+                        <td>0, 1, 2, 3, 4</td>
+                        <td>Se relaciona con los dedos de una mano.</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Senario</td>
+                        <td>0, 1, 2, 3, 4, 5</td>
+                        <td>Múltiplo de 2 y 3.</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Septenario</td>
+                        <td>0, 1, 2, 3, 4, 5, 6</td>
+                        <td>Base prima.</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Octal</td>
+                        <td>0, 1, 2, 3, 4, 5, 6, 7</td>
+                        <td>Cada dígito corresponde a tres bits.</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Nonario</td>
+                        <td>0, 1, 2, 3, 4, 5, 6, 7, 8</td>
+                        <td>Se utiliza a veces como sistema de prueba.</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Decimal</td>
+                        <td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td>
+                        <td>El sistema numérico estándar universal.</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Undecimal</td>
+                        <td>0-9, A</td>
+                        <td>A representa el valor 10. Base prima.</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Duodecimal</td>
+                        <td>0-9, A, B</td>
+                        <td>Muy eficiente para fracciones (divisible por 2, 3, 4, 6).</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Tridecimal</td>
+                        <td>0-9, A, B, C</td>
+                        <td>Base prima.</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>Tetradecimal</td>
+                        <td>0-9, A, B, C, D</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Pentadecimal</td>
+                        <td>0-9, A, B, C, D, E</td>
+                        <td>Divisible por 3 y 5.</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>Hexadecimal</td>
+                        <td>0-9, A-F</td>
+                        <td>Crucial en informática (cada dígito es 4 bits).</td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td>Heptadecimal</td>
+                        <td>0-9, A-G</td>
+                        <td>Base prima.</td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>Octodecimal</td>
+                        <td>0-9, A-H</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td>Eneadecimal</td>
+                        <td>0-9, A-I</td>
+                        <td>Base prima.</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>Vigesimal</td>
+                        <td>0-9, A-J</td>
+                        <td>Históricamente utilizado por civilizaciones como los mayas y aztecas.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <br />
+            <h3>Ejemplos de conversión</h3>
+
+            <h3>Conversión: Binario a Decimal</h3>
+            <p><strong>Problema:</strong> convertir el número 1101 (binario) a decimal. Este proceso usa la fórmula de expansión o valor posicional.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dígito binario</th>
+                        <th>Valor de posición</th>
+                        <th>Cálculo</th>
+                        <th>Resultado parcial</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>2^3 = 8</td>
+                        <td>1 x 8</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>2^2 = 4</td>
+                        <td>1 x 4</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>0</td>
+                        <td>2^1 = 2</td>
+                        <td>0 x 2</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>2^0 = 1</td>
+                        <td>1 x 1</td>
+                        <td>1</td>
+                    </tr>
+                    <tr class="total">
+                        <td colspan="3"><strong>Suma total</strong></td>
+                        <td><strong>13</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Resultado:</strong> 1101 en binario equivale a 13 en decimal.</p>
+
+            <h3>Conversión: Decimal a Binario</h3>
+            <p><strong>Problema:</strong> convertir el número 25 (decimal) a binario. Este proceso usa divisiones sucesivas entre la base 2.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>División</th>
+                        <th>Cociente</th>
+                        <th>Residuo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>25 / 2</td>
+                        <td>12</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>12 / 2</td>
+                        <td>6</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>6 / 2</td>
+                        <td>3</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td>3 / 2</td>
+                        <td>1</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>1 / 2</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Formación del número:</strong> leyendo los residuos de abajo hacia arriba: 1, 1, 0, 0, 1.</p>
+            <p><strong>Resultado:</strong> 25 en decimal equivale a 11001 en binario.</p>
+
+            <h3>Conversión: Octal a Decimal</h3>
+            <p><strong>Problema:</strong> Convertir el número 135 (octal) a decimal. Se usa la fermula de expansión con la base 8.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dígito octal</th>
+                        <th>Valor de posición</th>
+                        <th>Cálculo</th>
+                        <th>Resultado parcial</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>8^2 = 64</td>
+                        <td>1 x 64</td>
+                        <td>64</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>8^1 = 8</td>
+                        <td>3 x 8</td>
+                        <td>24</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>8^0 = 1</td>
+                        <td>5 x 1</td>
+                        <td>5</td>
+                    </tr>
+                    <tr class="total">
+                        <td colspan="3"><strong>Suma total</strong></td>
+                        <td><strong>93</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Resultado:</strong> 135 en octal equivale a 93 en decimal.</p>
+
+            <h3>Conversión: Decimal a Octal</h3>
+            <p><strong>Problema:</strong> convertir el número 93 (decimal) a Octal. Se usa divisiones sucesivas entre la Base 8.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>División</th>
+                        <th>Cociente</th>
+                        <th>Residuo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>93 / 8</td>
+                        <td>11</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>11 / 8</td>
+                        <td>1</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>1 / 8</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Formación del número:</strong> leyendo los residuos de abajo hacia arriba: 1, 3, 5.</p>
+            <p><strong>Resultado:</strong> 93 en decimal equivale a 135 en octal.</p>
+
+            <h3>Conversión: Hexadecimal a Decimal</h3>
+            <p><strong>Problema:</strong> Convertir el número 2A (hexadecimal) a decimal. Recordar que el dígito A equivale al valor decimal 10. Se usa la fórmula de expansión con la base 16.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dígito Hex</th>
+                        <th>Valor de posición</th>
+                        <th>Cálculo</th>
+                        <th>Resultado parcial</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2</td>
+                        <td>16^1 = 16</td>
+                        <td>2 x 16</td>
+                        <td>32</td>
+                    </tr>
+                    <tr>
+                        <td>A (10)</td>
+                        <td>16^0 = 1</td>
+                        <td>10 x 1</td>
+                        <td>10</td>
+                    </tr>
+                    <tr class="total">
+                        <td colspan="3"><strong>Suma total</strong></td>
+                        <td><strong>42</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Resultado:</strong> 2A en hexadecimal equivale a 42 en decimal.</p>
+
+            <h3>Conversión: Decimal a Hexadecimal</h3>
+            <p><strong>Problema:</strong> convertir el número 42 (decimal) a Hexadecimal. Se usa divisiones sucesivas entre la base 16.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>División</th>
+                        <th>Cociente</th>
+                        <th>Residuo</th>
+                        <th>Dígito Hex</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>42 / 16</td>
+                        <td>2</td>
+                        <td>10</td>
+                        <td>A</td>
+                    </tr>
+                    <tr>
+                        <td>2 / 16</td>
+                        <td>0</td>
+                        <td>2</td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>Formación del número:</strong> leyendo los residuos de abajo hacia arriba y usando el dígito Hex: 2, A.</p>
+            <p><strong>Resultado:</strong> 42 en decimal equivale a 2A en hexadecimal.</p>
+
+        </section>
+    </main>
+</body>
+</html>
